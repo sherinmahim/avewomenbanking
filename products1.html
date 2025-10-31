@@ -36,7 +36,6 @@ header {
   align-items: center;
   gap: 10px;
 }
-
 header img.logo {
   width: 45px;
   height: 45px;
@@ -100,7 +99,7 @@ nav ul li a:hover {
   background-color: transparent;
   width: 100%;
   height: 260px;
-  perspective: 1000px; /* 3D effect */
+  perspective: 1000px;
 }
 
 .flip-card-inner {
@@ -126,18 +125,15 @@ nav ul li a:hover {
   box-shadow: 0 4px 10px rgba(0,0,0,0.1);
 }
 
-/* Front Side */
 .flip-card-front {
   background: #f2e6ff;
 }
-
 .flip-card-front img {
   width: 100%;
   height: 160px;
   object-fit: cover;
   border-bottom: 2px solid #d1b3f0;
 }
-
 .flip-card-front p {
   margin: 10px;
   font-size: 15px;
@@ -154,29 +150,37 @@ nav ul li a:hover {
   align-items: center;
   padding: 15px;
 }
-
 .flip-card-back h3 {
   margin-bottom: 10px;
   font-size: 18px;
 }
-
 .flip-card-back p {
   font-size: 14px;
-  margin-bottom: 10px;
+  margin-bottom: 20px;
   line-height: 1.4;
 }
 
+/* Apply Now Button */
+.btn, 
 .flip-card-back button {
+  display: inline-block;
   background-color: #fff;
   color: #7a4eb3;
   border: none;
-  padding: 8px 14px;
-  border-radius: 6px;
+  padding: 10px 18px;
+  border-radius: 8px;
   font-weight: bold;
   cursor: pointer;
+  font-size: 14px;
+  text-decoration: none;
+  transition: all 0.3s ease;
 }
+
+.btn:hover, 
 .flip-card-back button:hover {
-  background-color: #f2e6ff;
+  background-color: #4b0082;
+  color: #fff;
+  transform: scale(1.05);
 }
 
 /* More info section */
@@ -185,17 +189,15 @@ nav ul li a:hover {
   margin-top: 30px;
   color: #4b0082;
 }
-
 .more h3 {
   margin-bottom: 10px;
 }
-
 </style>
 </head>
 <body>
 
 <header>
-    <div class="header-left">
+  <div class="header-left">
     <img src="logo2.png" alt="Ave Women Banking Logo" class="logo">
     <h1>Ave Women Banking</h1>
   </div>
@@ -213,7 +215,6 @@ nav ul li a:hover {
 <div class="container">
   <h2>Welcome to Explore Our Products</h2>
 
-  <!-- Investments & Plans -->
   <div class="section-title">Investments and Plans</div>
   <div class="products-grid">
 
@@ -227,7 +228,7 @@ nav ul li a:hover {
         <div class="flip-card-back">
           <h3>Fixed Deposit</h3>
           <p>Guaranteed returns with flexible tenure options to grow your savings safely.</p>
-          <button>Apply Now</button>
+          <a href="loginpage.html" class="btn">Apply Now</a>
         </div>
       </div>
     </div>
@@ -242,7 +243,7 @@ nav ul li a:hover {
         <div class="flip-card-back">
           <h3>Retirement Plans</h3>
           <p>Plan your retirement with stable income options and long-term financial security.</p>
-          <button>Apply Now</button>
+          <a href="loginpage.html" class="btn">Apply Now</a>
         </div>
       </div>
     </div>
@@ -257,19 +258,17 @@ nav ul li a:hover {
         <div class="flip-card-back">
           <h3>Gold Loan</h3>
           <p>Quick loans using gold as collateral with attractive interest rates and instant approval.</p>
-          <button>Apply Now</button>
+          <a href="loginpage.html" class="btn">Apply Now</a>
         </div>
       </div>
     </div>
 
   </div>
 
-  <!-- More Section -->
   <div class="more">
     <h3>More Upcoming Products For You</h3>
     <h3>Stay Updated With Us!!!</h3>
   </div>
-
 </div>
 
 </body>
