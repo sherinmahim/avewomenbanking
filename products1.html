@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ave Women Banking - Products</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f6f0fa;
+  color: #333;
+  padding-top: 80px;
+}
+
+/* Header */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: #7a4eb3;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  z-index: 100;
+}
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+header img.logo {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid white;
+}
+header h1 {
+  font-size: 22px;
+}
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+nav ul li a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+nav ul li a:hover {
+  text-decoration: underline;
+}
+
+/* Main Container */
+.container {
+  max-width: 1100px;
+  margin: 30px auto;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  padding: 30px 40px;
+}
+
+.container h2 {
+  text-align: center;
+  color: #4b0082;
+  font-size: 26px;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+
+.section-title {
+  font-size: 20px;
+  font-weight: bold;
+  color: #4b0082;
+  margin: 25px 0 15px;
+  border-left: 5px solid #7a4eb3;
+  padding-left: 10px;
+}
+
+/* Product Grid */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+}
+
+/* Flip Animation */
+.flip-card {
+  background-color: transparent;
+  width: 100%;
+  height: 260px;
+  perspective: 1000px; /* 3D effect */
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+}
+
+.flip-card:hover .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front, .flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Front Side */
+.flip-card-front {
+  background: #f2e6ff;
+}
+
+.flip-card-front img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-bottom: 2px solid #d1b3f0;
+}
+
+.flip-card-front p {
+  margin: 10px;
+  font-size: 15px;
+}
+
+/* Back Side */
+.flip-card-back {
+  background-color: #7a4eb3;
+  color: white;
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+}
+
+.flip-card-back h3 {
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+
+.flip-card-back p {
+  font-size: 14px;
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+
+.flip-card-back button {
+  background-color: #fff;
+  color: #7a4eb3;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.flip-card-back button:hover {
+  background-color: #f2e6ff;
+}
+
+/* More info section */
+.more {
+  text-align: center;
+  margin-top: 30px;
+  color: #4b0082;
+}
+
+.more h3 {
+  margin-bottom: 10px;
+}
+
+</style>
+</head>
+<body>
+
+<header>
+    <div class="header-left">
+    <img src="logo2.png" alt="Ave Women Banking Logo" class="logo">
+    <h1>Ave Women Banking</h1>
+  </div>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="aboutus.html">About Us</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="loginpage.html">Login</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="container">
+  <h2>Welcome to Explore Our Products</h2>
+
+  <!-- Investments & Plans -->
+  <div class="section-title">Investments and Plans</div>
+  <div class="products-grid">
+
+    <!-- Fixed Deposit -->
+    <div class="flip-card">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <img src="fixeddeposit.jpeg" alt="Fixed Deposit">
+          <p>Safe and High return.</p>
+        </div>
+        <div class="flip-card-back">
+          <h3>Fixed Deposit</h3>
+          <p>Guaranteed returns with flexible tenure options to grow your savings safely.</p>
+          <button>Apply Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Retirement Plans -->
+    <div class="flip-card">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <img src="retirementplans.jpeg" alt="Retirement Plans">
+          <p>Secure your Golden Years.</p>
+        </div>
+        <div class="flip-card-back">
+          <h3>Retirement Plans</h3>
+          <p>Plan your retirement with stable income options and long-term financial security.</p>
+          <button>Apply Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gold Loan -->
+    <div class="flip-card">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <img src="goldloan.jpeg" alt="Gold Loan">
+          <p>Grow wealth with Gold.</p>
+        </div>
+        <div class="flip-card-back">
+          <h3>Gold Loan</h3>
+          <p>Quick loans using gold as collateral with attractive interest rates and instant approval.</p>
+          <button>Apply Now</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- More Section -->
+  <div class="more">
+    <h3>More Upcoming Products For You</h3>
+    <h3>Stay Updated With Us!!!</h3>
+  </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ave Women Banking - Register</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body, html {
+  height: 100%;
+  font-family: Arial, sans-serif;
+  background-color: #f6f0fa;
+  padding-top: 70px;
+}
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 70px;
+  background-color: #7a4eb3;
+  padding: 15px 30px;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 100;
+}
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+header img.logo {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid white;
+}
+header h1 {
+  font-size: 22px;
+}
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+nav ul li a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+nav ul li a:hover {
+  text-decoration: underline;
+}
+
+.container {
+  display: flex;
+  gap: 20px;
+  height: calc(100vh - 70px);
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px 0;
+}
+.partition {
+  flex: 1;
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+.partition.left {
+  background: linear-gradient(180deg, #e9d6ff, #f2e6ff);
+  width: 600px;
+  height: calc(100vh - 70px);
+  text-align: center;
+}
+.partition.right {
+  background: linear-gradient(180deg, #d6b3ff, #e6ccff);
+  height: calc(100vh - 70px);
+  overflow-y: auto;
+  padding-right: 10px;
+}
+.partition h2 {
+  color: #4b0082;
+  font-size: 28px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+.partition.left img {
+  margin-top: 20px;
+  border-radius: 10px;
+  max-width: 100%;
+  height: auto;
+}
+form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 400px;
+}
+label {
+  font-size: 16px;
+  margin-bottom: 5px;
+  color: #4b0082;
+}
+input, select {
+  padding: 12px;
+  margin-bottom: 5px;
+  border: 1px solid #aaa;
+  border-radius: 5px;
+  font-size: 16px;
+  transition: border 0.3s;
+}
+input.valid, select.valid {
+  border: 2px solid green;
+}
+input.invalid, select.invalid {
+  border: 2px solid red;
+}
+button {
+  padding: 12px;
+  background-color: #9b59b6;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background 0.3s;
+  margin-top: 10px;
+}
+button:hover {
+  background-color: #7d3c98;
+}
+.error {
+  color: red;
+  font-size: 14px;
+  margin-bottom: 10px;
+  display: none;
+}
+.options {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+  font-size: 14px;
+  color: #4b0082;
+}
+.signup-link {
+  margin-top: 10px;
+  text-align: center;
+  color: #4b0082;
+  font-size: 14px;
+}
+.signup-link a {
+  color: #7a4eb3;
+  text-decoration: underline;
+  font-weight: bold;
+}
+@media (max-width: 900px) {
+  .container {
+    flex-direction: column;
+    height: auto;
+    gap: 20px;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <img src="logo2.png" alt="Ave Women Banking Logo" class="logo">
+    <h1>Ave Women Banking</h1>
+  </div>
+  <nav>
+    <ul>
+      <li><a href="homepage.html">Home</a></li>
+      <li><a href="aboutus.html">About Us</a></li>
+      <li><a href="#">Products</a></li>
+      <li><a href="#">Contact</a></li>
+      <li><a href="loginpage.html">Login</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="container">
+  <div class="partition left">
+    <h2>Empowering Women at Every Stage</h2>
+    <p>"Your financial freedom matters. Our banking services are tailored to support every woman — students, entrepreneurs, homemakers, mothers, senior citizens, and more."</p>
+    <img src="register_img.jpeg" alt="Ave Women Banking">
+  </div>
+
+  <div class="partition right">
+    <h2>Register</h2>
+    <form id="registerForm">
+      <label for="fname">First Name</label>
+      <input type="text" id="fname" placeholder="First Name">
+      <div class="error" id="fnameError">Please enter your first name</div>
+
+      <label for="lname">Last Name</label>
+      <input type="text" id="lname" placeholder="Last Name">
+      <div class="error" id="lnameError">Please enter your last name</div>
+
+      <label for="age">Age</label>
+      <input type="number" id="age" placeholder="Enter your age" min="18" max="90">
+      <div class="error" id="ageError">please enter your age </div>
+
+      <label for="phone">Phone Number</label>
+      <input type="tel" id="phone" placeholder="10-digit phone">
+      <div class="error" id="phoneError">Please enter a valid 10-digit phone number</div>
+
+      <label>Gender</label>
+      <div>
+        <label><input type="radio" name="gender" value="female"> Female</label>
+        <label><input type="radio" name="gender" value="transgender"> Transgender</label>
+      </div>
+      <div class="error" id="genderError">Please select your gender</div>
+
+      <label for="category">Category</label>
+      <select id="category">
+        <option value="">Select Category</option>
+        <option value="student">Student Banking</option>
+        <option value="entrepreneur">Entrepreneur</option>
+        <option value="homemaker">Homemaker</option>
+        <option value="mother">Mother</option>
+        <option value="senior">Senior Women</option>
+        <option value="widow">Widow</option>
+      </select>
+      <div class="error" id="categoryError">Please select a category</div>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="Email">
+      <div class="error" id="emailError">Please enter a valid email</div>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" placeholder="Password">
+      <div class="error" id="passwordError">Password must be at least 6 characters</div>
+
+      <label for="confirmPassword">Confirm Password</label>
+      <input type="password" id="confirmPassword" placeholder="Confirm Password">
+      <div class="error" id="confirmPasswordError">Passwords do not match</div>
+
+      <div class="options">
+        <label><input type="checkbox" id="terms"> I accept <a href="#" id="termsLink">Terms & Conditions</a></label>
+      </div>
+      <div class="error" id="termsError">You must accept the terms</div>
+
+      <button type="submit">Register</button>
+      <div class="signup-link">
+        <a href="loginpage.html">Login here</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+document.getElementById('termsLink').addEventListener('click', function(e) {
+  e.preventDefault();
+  const confirmTerms = confirm(
+    " Terms & Conditions:\n\n1. You agree to use your account responsibly.\n2. Keep your login credentials secure.\n3. The bank reserves the right to verify your details.\n4. Misuse of banking services may result in account suspension.\n5. All transactions follow RBI guidelines.\n\nDo you accept these Terms & Conditions?"
+  );
+  document.getElementById('terms').checked = confirmTerms;
+});
+
+document.getElementById('registerForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const allInputs = ['fname','lname','age','phone','category','email','password','confirmPassword'];
+  document.querySelectorAll('.error').forEach(el => el.style.display = 'none');
+  allInputs.forEach(id => document.getElementById(id).classList.remove('valid','invalid'));
+
+  let valid = true;
+  let fname = document.getElementById('fname').value.trim();
+  let lname = document.getElementById('lname').value.trim();
+  let age = parseInt(document.getElementById('age').value);
+  let phone = document.getElementById('phone').value.trim();
+  let gender = document.querySelector('input[name="gender"]:checked');
+  let category = document.getElementById('category').value;
+  let email = document.getElementById('email').value.trim();
+  let password = document.getElementById('password').value;
+  let confirmPassword = document.getElementById('confirmPassword').value;
+  let terms = document.getElementById('terms').checked;
+
+  function markField(id, isValid) {
+    const input = document.getElementById(id);
+    if(isValid) input.classList.add('valid');
+    else input.classList.add('invalid');
+  }
+
+  if(fname === "") { document.getElementById('fnameError').style.display='block'; markField('fname', false); valid=false; } else markField('fname', true);
+  if(lname === "") { document.getElementById('lnameError').style.display='block'; markField('lname', false); valid=false; } else markField('lname', true);
+  if(isNaN(age) || age < 18) { document.getElementById('ageError').style.display='block'; markField('age', false); valid=false; } else markField('age', true);
+  if(!/^\d{10}$/.test(phone)) { document.getElementById('phoneError').style.display='block'; markField('phone', false); valid=false; } else markField('phone', true);
+  if(!gender) { document.getElementById('genderError').style.display='block'; valid=false; }
+  if(category === "") { document.getElementById('categoryError').style.display='block'; markField('category', false); valid=false; } else markField('category', true);
+  if(email === "" || !email.includes("@")) { document.getElementById('emailError').style.display='block'; markField('email', false); valid=false; } else markField('email', true);
+  if(password.length < 6) { document.getElementById('passwordError').style.display='block'; markField('password', false); valid=false; } else markField('password', true);
+  if(password !== confirmPassword) { document.getElementById('confirmPasswordError').style.display='block'; markField('confirmPassword', false); valid=false; } else markField('confirmPassword', true);
+  if(!terms) { document.getElementById('termsError').style.display='block'; valid=false; }
+
+  if(valid){
+    alert("Registration successful!\nNow login to your account");
+    this.reset();
+    allInputs.forEach(id => document.getElementById(id).classList.remove('valid'));
+  }
+});
+</script>
+
+</body>
+</html>

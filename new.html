@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ave Women Banking - Login</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body, html {
+  height: 100%;
+  font-family: Arial, sans-serif;
+  background-color: #f6f0fa;
+  padding-top: 70px; 
+}
+
+/* ---------- Header ---------- */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 70px;
+  background-color: #7a4eb3;
+  padding: 15px 30px;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 100;
+}
+
+header h1 {
+  font-size: 22px;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+nav ul li a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav ul li a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Container ---------- */
+.container {
+  display: flex;
+  gap: 20px;
+  height: calc(100vh - 70px); 
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px 0;
+}
+
+.partition {
+  flex: 1;
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.partition.left {
+  background: linear-gradient(180deg, #e9d6ff, #f2e6ff);
+}
+
+.partition.right {
+  background: linear-gradient(180deg, #d6b3ff, #e6ccff);
+}
+
+.partition h2 {
+  color: #4b0082;
+  font-size: 28px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.partition h5 {
+  color: #4b0082;
+  font-size: 18px;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+/* ---------- Left Content ---------- */
+.partition.left ul {
+  color: #4b0082;
+  font-size: 18px;
+  max-width: 300px;
+  list-style-type: none;
+  padding-left: 0;
+  line-height: 2;
+}
+
+/* ---------- Right Form ---------- */
+.partition.right form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 300px;
+}
+
+.partition.right input[type="text"],
+.partition.right input[type="password"] {
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 1px solid #aaa;
+  border-radius: 5px;
+  font-size: 16px;
+}
+
+.partition.right .options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  font-size: 14px;
+  color: #4b0082;
+}
+
+.partition.right button {
+  padding: 12px;
+  background-color: #9b59b6;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background 0.3s;
+  margin-bottom: 10px;
+}
+
+.partition.right button:hover {
+  background-color: #7d3c98;
+}
+
+.partition.right .signup-link {
+  margin-top: 10px;
+  text-align: center;
+  color: #4b0082;
+  font-size: 14px;
+}
+
+.partition.right .signup-link a {
+  color: #7a4eb3;
+  text-decoration: underline;
+  font-weight: bold;
+}
+
+/* ---------- Social Access ---------- */
+.other_access {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+  width: 100%;
+  max-width: 300px;
+}
+
+.other_access div {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #aaa;
+  cursor: pointer;
+  font-weight: bold;
+  background-color: white;
+  color: #4b0082;
+  transition: background 0.3s;
+}
+
+.other_access div:hover {
+  background-color: #eee;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .container {
+    flex-direction: column;
+    height: auto;
+    gap: 20px;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Ave Women Banking</h1>
+  <nav>
+    <ul>
+      <li><a href="homepage.html">Home</a></li>
+      <li><a href="aboutus.html">About Us</a></li>
+      <li><a href="products.html">Products</a></li>
+      
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="loginpage.html">Login</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="container">
+  <!-- Left Side -->
+  <div class="partition left">
+    <h2>Secure Login Portal</h2>
+    <h5>Access your accounts with confidence using our multi-layered security system</h5>
+    <ul>
+      <li>1. All transactions are fully encrypted.</li>
+      <li>2. Two-factor authentication for added security.</li>
+      <li>3. Your personal data is never shared.</li>
+    </ul>
+  </div>
+
+  <!-- Right Side -->
+  <div class="partition right">
+    <h2>Login</h2>
+    <form onsubmit="return validateLogin()">
+      <input type="text" id="username" placeholder="Username" required>
+      <input type="password" id="password" placeholder="Password" required>
+
+      <div class="options">
+        <label><input type="checkbox"> Remember Me</label>
+        <a href="#">Forgot Password?</a>
+      </div>
+
+      <button type="submit">Login</button>
+    </form>
+
+    <p class="signup-link">
+      Not yet registered? <a href="register.html">Register</a>
+    </p>
+
+    <div class="other_access">
+      <div>Google</div>
+      <div>LinkedIn</div>
+    </div>
+  </div>
+</div>
+
+<script>
+function validateLogin() {
+  let username = document.getElementById("username").value.trim().toLowerCase();
+  let password = document.getElementById("password").value;
+
+  if (username === "" || password === "") {
+    alert("Please enter both username and password!");
+    return false;
+  }
+
+  // Multiple users and their pages
+  const users = {
+    "aria": { password: "aria@18#", page:"st_afterlogin.html" },
+    "sagaya": { password: "saga#12", page: "hm_afterlogin.html" },
+    "mirabel": { password: "miraa$10", page: "et_afterlogin.html" },
+    "isabel": { password: "bel@123", page: "mo_afterlogin.html" },
+    "sarah": { password: "sarahh@123", page: "sen_afterlogin.html" },
+    "rebecca": { password: "reb#123", page: "w_afterlogin.html" }
+  };
+
+  if (users.hasOwnProperty(username)) {
+    if (password === users[username].password) {
+      alert("Login successful! Redirecting...");
+      window.location.href = users[username].page;
+      return false; // prevent default form submit
+    } else {
+      alert("Incorrect password!");
+      return false;
+    }
+  } else {
+    alert("User not found!");
+    return false;
+  }
+}
+</script>
+
+</body>
+</html>

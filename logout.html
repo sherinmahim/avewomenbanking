@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ave Women Banking - Logout</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body, html {
+  font-family: Arial, sans-serif;
+  height: 100%;
+  background: url('logout_img.jpeg') no-repeat center center/cover;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Header/Nav */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 70px;
+  background-color: #7a4eb3;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 30px;
+  z-index: 100;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+header img.logo {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  border: 2px solid white;
+  object-fit: cover;
+}
+
+header h1 {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+nav ul li a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav ul li a:hover {
+  text-decoration: underline;
+}
+
+/* Logout Section */
+main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  padding-top: 80px; /* to avoid header overlap */
+}
+
+main h1 {
+  color: #4b0082;
+  font-size: 36px;
+  margin-bottom: 15px;
+}
+
+main p {
+  font-size: 18px;
+  color: #333;
+  margin-bottom: 25px;
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 18px;
+  background-color: #7a4eb3;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #5e2f94;
+}
+
+/* Footer */
+footer {
+  background-color: #7a4eb3;
+  color: white;
+  text-align: center;
+  padding: 10px;
+}
+
+footer a {
+  color: #f5e6ff;
+  text-decoration: none;
+  margin: 0 10px;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <img src="logo2.png" alt="Ave Women Banking Logo" class="logo">
+    <h1>Ave Women Banking</h1>
+  </div>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="aboutus.html">About</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="loginpage.html">Login</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <h1>You have been logged out!</h1>
+  <p>Click below to go back to the login page.</p>
+  <button onclick="logout()">Login Again</button>
+</main>
+
+<footer>
+  <p>
+    <a href="index.html">Home</a> | 
+    <a href="products.html">Products</a> | 
+    <a href="faq.html">FAQs</a> | 
+    <a href="contact.html">Contact Us</a>
+  </p>
+  <p>© 2025 Ave Women Banking. All Rights Reserved.</p>
+</footer>
+
+<script>
+function logout() {
+    window.location.href = "loginpage.html";
+}
+</script>
+
+</body>
+</html>

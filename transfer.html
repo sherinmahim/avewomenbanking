@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ave Women Banking - Transfer Money</title>
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+body, html {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+header {
+  background-color: #7a4eb3;
+  padding: 15px 30px;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: fixed;
+  width: 100%;
+  z-index: 100;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+header img.logo {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid white;
+}
+
+header h1 {
+  font-size: 22px;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+nav ul li a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav ul li a:hover {
+  text-decoration: underline;
+}
+
+/* Main Section with Background */
+.main {
+  flex: 1;
+  background-image: url('payment.jpeg'); /* your single background image */
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding-top: 80px; /* to avoid header overlap */
+}
+
+/* Payment Options - Vertical list with logo and name side by side */
+.payment-options {
+  display: flex;
+  flex-direction: column; /* vertical stack */
+  gap: 30px;
+  align-items: flex-start; /* align items to left inside container */
+}
+
+.payment-card {
+  background-color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 10px 20px;
+  border-radius: 50px; /* rounded pill shape */
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+  min-width: 200px;
+}
+
+.payment-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+.payment-card img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.payment-card span {
+  font-weight: bold;
+  font-size: 18px;
+  color: #7a4eb3;
+}
+
+/* Footer */
+footer {
+  background-color: #7a4eb3;
+  color: white;
+  text-align: center;
+  padding: 15px;
+  margin-top: auto;
+}
+
+footer a {
+  color: #f5e6ff;
+  text-decoration: none;
+  margin: 0 10px;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 700px) {
+  .payment-options {
+    gap: 20px;
+    align-items: center; /* center on mobile */
+  }
+  .payment-card {
+    width: 80%;
+    justify-content: center;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="header-left">
+    <img src="logo2.png" alt="Ave Women Banking Logo" class="logo">
+    <h1>Ave Women Banking</h1>
+</div>
+<nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="aboutus.html">About Us</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="loginpage.html">Login</a></li>
+    </ul>
+</nav>
+</header>
+
+<div class="main">
+  <div class="payment-options">
+    <div class="payment-card">
+      <img src="paytm.jpeg" alt="Paytm Logo">
+      <span>Paytm</span>
+    </div>
+    <div class="payment-card">
+      <img src="gpay.jpeg" alt="GPay Logo">
+      <span>GPay</span>
+    </div>
+    <div class="payment-card">
+      <img src="phonepe.jpeg" alt="PhonePe Logo">
+      <span>PhonePe</span>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>
+    <a href="index.html">Home</a> | 
+    <a href="products.html">Products</a> | 
+    <a href="faq.html">FAQs</a> | 
+    <a href="contact.html">Contact Us</a>
+  </p>
+  <p>&copy; 2025 Ave Women Banking | All Rights Reserved</p>
+</footer>
+
+</body>
+</html>

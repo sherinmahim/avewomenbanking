@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>online registration</title>
+		<style type="text/css">
+			#depname:focus, #name:focus 
+			{
+				background-color:pink;
+				outline:none;
+			}
+		</style>
+	</head>
+	<body bgcolor="lightblue">
+	<h1><center><font color="red">online course registration</font></center></h1>
+	<table>
+	<center>
+		<tr>
+			<td>
+				<label for="uname"><font size="3">Courselevel</font></label>
+			</td>
+			<td>
+				<select name ="cl" id ="level" onchange="menuchoice()">
+				<option value ="beginner">beginner</option>
+				<option value ="intermediary">Intermediary</option>
+				<option value ="expert">expert</option>
+				</select>
+			</td>
+		</tr>
+		<tr>
+			<td>
+				<label for="depname"><font size="3">Department name</font></label>
+			</td>
+			<td>
+				<input type="text" id="depname" name ="Department name" onblur="this.style.backgroundColor='yellow';" >
+			</td>
+		</tr>
+		<tr>
+			<td>
+				<label for="name"><font size="3"> name</font></label>
+			</td>
+			<td>
+				<input type="text" id="name" name ="name"  onblur="this.style.backgroundColor='yellow';">
+			</td>
+		</tr>
+		<tr>
+			<td>
+				<label for="mobno"><font size="3">mobilenumber</font></label>
+			</td>
+			<td>
+				<input type="text" id="mobno" name ="mobilenumber">
+			</td>
+		</tr>
+		<tr>
+			<td>
+				<label for="oplatform"><font size="3">onlineplatform</font></label>
+			</td>
+			<td>
+				<img src="gmeet.png">
+				<br>
+				<img src="zoom.png">
+			</td>
+		</tr>
+	</center>
+	</table>
+	<script type="text/javascript">
+function menuchoice()//pop up varum you have selected begginner onchange
+{
+	var x=document.getElementById("level").value;
+	alert("You have selected: "+x);
+}
+</script>
+	</body>
+</html>

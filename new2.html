@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ave Women Banking - Home</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* Header */
+header {
+  background-color: #7a4eb3;
+  padding: 15px 30px;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h1 {
+  font-size: 22px;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+nav ul li a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav ul li a:hover {
+  text-decoration: underline;
+}
+
+/* Hero Carousel */
+.hero {
+  width: 100%;
+  height: 100vh;
+  overflow-x: auto;
+  display: flex;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  position: relative;
+}
+
+.slide {
+  scroll-snap-align: center;
+  flex: none;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #000;
+}
+
+.slide img {
+  width: auto;
+  height: 80%;
+  object-fit: contain;
+}
+
+.slide .quote {
+  position: absolute;
+  bottom: 50px;
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  padding: 15px 20px;
+  border-radius: 10px;
+  max-width: 90%;
+  text-align: center;
+  font-size: 18px;
+}
+
+/* Hide scrollbar */
+.hero::-webkit-scrollbar {
+  display: none;
+}
+
+/* Quote section below hero */
+.categories {
+  text-align: center;
+  padding: 40px 20px;
+  background-color: #f3e6fc;
+}
+
+.categories h1 {
+  color: #4a2b70;
+  font-size: 28px;
+  line-height: 1.5;
+}
+
+/* Footer */
+footer {
+  background-color: #7a4eb3;
+  color: white;
+  text-align: center;
+  padding: 15px;
+  margin-top: 40px;
+}
+
+footer a {
+  color: #f5e6ff;
+  text-decoration: none;
+  margin: 0 10px;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+</style>
+</head>
+<body>
+
+<!-- Header / Navbar -->
+<header>
+  <h1>Ave Women Banking</h1>
+  <nav>
+    <ul>
+      <li><a href="homepage.html">Home</a></li>
+      <li><a href="aboutus.html">About Us</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="womenlife.html">Women Life Stages</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="loginpage.html">Login</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- Swipeable Carousel -->
+<section class="hero">
+  <div class="slide">
+    <img src="studentbanking.jpeg" alt="Student Banking">
+    <div class="quote">Start young! Financial planning for students secures a bright future.</div>
+  </div>
+  <div class="slide">
+    <img src="entrepreneur.jpeg" alt="Entrepreneur">
+    <div class="quote">Empower your business! Women entrepreneurs inspire others.</div>
+  </div>
+  <div class="slide">
+    <img src="homemaker.jpeg" alt="Homemakers">
+    <div class="quote">Every home matters. Smart financial choices create lasting security.</div>
+  </div>
+  <div class="slide">
+    <img src="mother.jpeg" alt="Mother">
+    <div class="quote">Motherhood & Finance: Secure your family while achieving your goals.</div>
+  </div>
+  <div class="slide">
+    <img src="senior.jpeg" alt="Senior">
+    <div class="quote">Golden Years: Retirement planning ensures comfort and peace of mind.</div>
+  </div>
+  <div class="slide">
+    <img src="widow.jpeg" alt="Independent Life">
+    <div class="quote">Independent Life: Financial independence builds confidence.</div>
+  </div>
+</section>
+
+<!-- Inspirational Quote Section -->
+<section class="categories">
+  <h1>“A financially independent woman is unstoppable —<br>
+  she not only secures her own future<br>
+  but inspires generations to dream bigger.”</h1>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>
+    <a href="homepage.html">Home</a> | 
+    <a href="products.html">Products</a> | 
+    <a href="#">Careers</a> | 
+    <a href="faq.html">FAQs</a> | 
+    <a href="contact.html">Contact Us</a>
+  </p>
+  <p>&copy; 2025 Ave Women’s Bank | All Rights Reserved</p>
+</footer>
+
+</body>
+</html>

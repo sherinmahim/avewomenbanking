@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BeautyHub - Premium Cosmetics</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    * {margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;}
+    :root {
+      --primary:#ff6b93;--secondary:#ffa5b9;--accent:#ffd6e0;
+      --dark:#333;--light:#f9f9f9;--text:#444;
+    }
+    body {background:var(--light);color:var(--text);line-height:1.6;}
+    .container{max-width:1200px;margin:0 auto;padding:0 20px;}
+    header{background-color:white;box-shadow:0 2px 10px rgba(0,0,0,0.1);position:sticky;top:0;z-index:100;}
+    .header-top{display:flex;justify-content:space-between;align-items:center;padding:15px 0;}
+    .logo{font-size:28px;font-weight:700;color:var(--primary);text-decoration:none;display:flex;align-items:center;}
+    .logo i{margin-right:10px;}
+    .nav-main{display:flex;list-style:none;gap:25px;}
+    .nav-main li a{text-decoration:none;color:var(--dark);font-weight:500;transition:color .3s;font-size:16px;cursor:pointer;}
+    .nav-main li a:hover{color:var(--primary);}
+    .header-icons{display:flex;gap:20px;align-items:center;}
+    .header-icons a{color:var(--dark);font-size:20px;position:relative;}
+    .cart-count{position:absolute;top:-8px;right:-8px;background:var(--primary);color:white;font-size:12px;width:18px;height:18px;border-radius:50%;display:flex;justify-content:center;align-items:center;}
+    .hero-banner{background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),url('https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1187&q=80');background-size:cover;background-position:center;height:450px;display:flex;align-items:center;color:white;text-align:center;margin-bottom:40px;}
+    .hero-content{max-width:700px;margin:0 auto;}
+    .hero-content h1{font-size:48px;margin-bottom:20px;}
+    .btn{display:inline-block;background:var(--primary);color:white;padding:12px 30px;border-radius:30px;text-decoration:none;font-weight:600;transition:all .3s;border:none;cursor:pointer;}
+    .btn:hover{background:var(--dark);transform:translateY(-3px);}
+    .section-title{text-align:center;margin-bottom:40px;font-size:32px;color:var(--dark);}
+    .new-arrivals{display:grid;grid-template-columns:repeat(4,1fr);gap:25px;margin-bottom:50px;}
+    .product{background:white;border-radius:10px;overflow:hidden;box-shadow:0 5px 15px rgba(0,0,0,0.1);transition:transform .3s;}
+    .product:hover{transform:translateY(-5px);}
+    .product-img{height:200px;width:100%;object-fit:cover;}
+    .product-info{padding:15px;}
+    .product-title{font-size:18px;margin-bottom:10px;}
+    .product-price{font-size:20px;font-weight:700;color:var(--primary);margin-bottom:15px;}
+    .add-to-cart{width:100%;background:var(--secondary);color:var(--dark);border:none;padding:10px;border-radius:5px;font-weight:600;cursor:pointer;transition:background .3s;}
+    .add-to-cart:hover{background:var(--primary);color:white;}
+    .cart-container{display:flex;gap:30px;margin:40px 0;}
+    .cart-items{flex:1;background:white;border-radius:10px;padding:20px;box-shadow:0 5px 15px rgba(0,0,0,0.1);}
+    .cart-item{display:flex;margin-bottom:20px;border-bottom:1px solid #eee;padding-bottom:20px;}
+    .cart-item-img{width:120px;height:120px;object-fit:cover;border-radius:10px;margin-right:20px;}
+    .cart-item-title{font-size:18px;margin-bottom:10px;}
+    .cart-item-price{font-size:20px;font-weight:700;color:var(--primary);}
+    .cart-summary{flex:0 0 300px;background:white;border-radius:10px;padding:20px;box-shadow:0 5px 15px rgba(0,0,0,0.1);}
+    .summary-row{display:flex;justify-content:space-between;margin-bottom:10px;}
+    .summary-total{font-size:22px;font-weight:700;border-top:1px solid #eee;padding-top:15px;margin-top:10px;}
+
+    /* LOGIN/SIGNUP */
+    .auth-page{display:flex;justify-content:center;align-items:center;height:100vh;background:var(--light);}
+    .auth-box{background:white;padding:40px;border-radius:10px;box-shadow:0 5px 15px rgba(0,0,0,0.1);width:350px;text-align:center;}
+    .auth-box h2{color:var(--primary);margin-bottom:20px;}
+    .auth-box input{width:100%;padding:10px;margin:10px 0;border:1px solid #ddd;border-radius:5px;}
+    .auth-box button{width:100%;margin-top:10px;}
+    .switch-link{margin-top:15px;display:block;color:var(--primary);cursor:pointer;text-decoration:underline;}
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN PAGE -->
+  <div id="loginPage" class="auth-page">
+    <div class="auth-box">
+      <h2>Login</h2>
+      <input type="text" id="loginEmail" placeholder="Email" />
+      <input type="password" id="loginPass" placeholder="Password" />
+      <button class="btn" onclick="goToMain()">Login</button>
+      <span class="switch-link" onclick="showSignup()">New user? Sign Up</span>
+    </div>
+  </div>
+
+  <!-- SIGNUP PAGE -->
+  <div id="signupPage" class="auth-page" style="display:none;">
+    <div class="auth-box">
+      <h2>Sign Up</h2>
+      <input type="text" id="signupName" placeholder="Full Name" />
+      <input type="text" id="signupEmail" placeholder="Email" />
+      <input type="password" id="signupPass" placeholder="Password" />
+      <button class="btn" onclick="goToMain()">Sign Up</button>
+      <span class="switch-link" onclick="showLogin()">Already have an account? Login</span>
+    </div>
+  </div>
+
+  <!-- MAIN SITE -->
+  <div id="mainSite" style="display:none;">
+    <header>
+      <div class="container">
+        <div class="header-top">
+          <a href="#" class="logo"><i class="fas fa-palette"></i> BeautyHub</a>
+          <ul class="nav-main">
+            <li><a href="#" data-category="all">Home</a></li>
+            <li><a href="#" data-category="new">New Arrivals</a></li>
+            <li><a href="#" data-category="lips">Lips</a></li>
+            <li><a href="#" data-category="eyes">Eyes</a></li>
+            <li><a href="#" data-category="face">Face</a></li>
+          </ul>
+          <div class="header-icons">
+            <a href="#"><i class="fas fa-question-circle"></i></a>
+            <a href="#"><i class="fas fa-shopping-bag"></i><span class="cart-count">3</span></a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero-banner">
+      <div class="container">
+        <div class="hero-content">
+          <h1>Discover Your Beauty</h1>
+          <p>Explore our premium collection of cosmetics made just for you.</p>
+          <a href="#" class="btn">Shop Now</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2 class="section-title">New Arrivals</h2>
+      <div class="new-arrivals"></div>
+    </section>
+
+    <section class="container">
+      <h2 class="section-title">Your Cart</h2>
+      <div class="cart-container">
+        <div class="cart-items">
+          <div class="cart-item">
+            <img src="https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=715&q=80" class="cart-item-img" />
+            <div>
+              <h3 class="cart-item-title">Matte Lipstick - Ruby Red</h3>
+              <div class="cart-item-price" data-usd="200"></div>
+            </div>
+          </div>
+          <div class="cart-item">
+            <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=1170&q=80" class="cart-item-img" />
+            <div>
+              <h3 class="cart-item-title">Volume Mascara - Black</h3>
+              <div class="cart-item-price" data-usd="230"></div>
+            </div>
+          </div>
+        </div>
+        <div class="cart-summary">
+          <h3>Order Summary</h3>
+          <div class="summary-row">
+            <span>Subtotal</span><span class="summary-subtotal" data-usd="580"></span>
+          </div>
+          <div class="summary-row">
+            <span>Shipping</span><span class="summary-shipping" data-usd="20"></span>
+          </div>
+          <div class="summary-row summary-total">
+            <span>Total</span><span class="summary-total-val" data-usd="658"></span>
+          </div>
+          <button class="btn checkout-btn">Buy Now</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // ===== AUTH NAVIGATION =====
+    function showSignup() {
+      document.getElementById("loginPage").style.display = "none";
+      document.getElementById("signupPage").style.display = "flex";
+    }
+    function showLogin() {
+      document.getElementById("signupPage").style.display = "none";
+      document.getElementById("loginPage").style.display = "flex";
+    }
+    function goToMain() {
+      document.getElementById("loginPage").style.display = "none";
+      document.getElementById("signupPage").style.display = "none";
+      document.getElementById("mainSite").style.display = "block";
+      populateProducts();
+      setINRPrices();
+    }
+
+    // ===== INR PRICING (₹200–₹500) =====
+    function getRandomPrice() {
+      return Math.floor(Math.random() * (500 - 200 + 1)) + 200;
+    }
+    function formatINR(price) {
+      return "₹" + price.toLocaleString("en-IN");
+    }
+    function setINRPrices() {
+      document.querySelectorAll("[data-usd]").forEach(el => {
+        el.textContent = formatINR(getRandomPrice());
+      });
+    }
+
+    // ===== PRODUCTS =====
+    const products = [
+      { id: 1, name: "Matte Lipstick", category: "lips", image: "https://picsum.photos/300/200?1" },
+      { id: 2, name: "Volume Mascara", category: "eyes", image: "https://picsum.photos/300/200?2" },
+      { id: 3, name: "Hydrating Foundation", category: "face", image: "https://picsum.photos/300/200?3" },
+      { id: 4, name: "Nourishing Shampoo", category: "all", image: "https://picsum.photos/300/200?4" },
+      { id: 5, name: "Makeup Brush Set", category: "face", image: "https://picsum.photos/300/200?5" },
+      { id: 6, name: "Beauty Combo Pack", category: "all", image: "https://picsum.photos/300/200?6" },
+      { id: 7, name: "Lip Gloss Set", category: "lips", image: "https://picsum.photos/300/200?7" },
+      { id: 8, name: "Eyeshadow Palette", category: "eyes", image: "https://picsum.photos/300/200?8" }
+    ];
+
+    // ===== FILTER PRODUCTS BY CATEGORY =====
+    document.querySelectorAll(".nav-main a").forEach(link => {
+      link.addEventListener("click", e => {
+        e.preventDefault();
+        const category = link.getAttribute("data-category");
+        populateProducts(category);
+      });
+    });
+
+    function populateProducts(category = "all") {
+      const grid = document.querySelector(".new-arrivals");
+      grid.innerHTML = "";
+      products.forEach(p => {
+        if (category === "all" || category === "new" || p.category === category) {
+          const div = document.createElement("div");
+          div.className = "product";
+          div.innerHTML = `
+            <img src="${p.image}" alt="${p.name}" class="product-img">
+            <div class="product-info">
+              <h3 class="product-title">${p.name}</h3>
+              <div class="product-price" data-usd="0"></div>
+              <button class="add-to-cart">Add to Cart</button>
+            </div>`;
+          grid.appendChild(div);
+        }
+      });
+      setINRPrices();
+    }
+  </script>
+</body>
+</html>
